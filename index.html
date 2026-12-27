@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Niche app</title>
+<meta name="claude:search" content="Phone-style app for The Niche, a weekend talk show. People search the show's YouTube videos, save favourites, watch them on a player screen, flip fact cards, and ask to be on the show through WhatsApp. Dark blue, cream and copper, with a tab bar and a large microphone. Also: talk show app, video app.">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0b1b28">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1b28;--up:#12293b;--blue:#2a6a96;--cream:#f0ebe2;--dim:#b3c1cc;--cop:#e59a6b;--line:#24435a}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--cream);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fredoka,Figtree,system-ui,sans-serif;font-weight:600;line-height:1.1}
+h1{font-size:32px}h2{font-size:21px}h3{font-size:17px}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--cop);outline-offset:2px}
+svg{display:block}.ic{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 18px}.bar img{width:44px;height:44px}.bar b{font:600 20px Fredoka,sans-serif}
+main{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.scr{padding:8px 18px 32px;max-width:900px;margin:auto}.scr[hidden]{display:none}
+.scr:not([hidden]){animation:in .22s ease-out}@keyframes in{from{opacity:.3;transform:translateY(8px)}}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--up);border-top:1px solid var(--line);padding:6px 6px 8px}
+.tabs a{display:grid;justify-items:center;gap:3px;min-height:54px;align-content:center;font-size:13px;font-weight:600;color:var(--dim);border-radius:14px}
+.tabs a[aria-current]{color:var(--cop)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;font-weight:600;background:var(--cop);color:#1d120b}
+.btn.q{background:none;color:var(--cream);border:1.5px solid #5f8299}
+button,.btn,.til,.it>a{transition:transform .18s}button:active,.btn:active,.til:active,.it>a:active{transform:scale(.95)}
+.tabs .ic{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}.tabs a[aria-current] .ic{transform:translateY(-3px) scale(1.16)}
+.bar img{animation:sway 5s ease-in-out infinite;transform-origin:50% 60%}@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.pop{animation:pop .4s}@keyframes pop{40%{transform:scale(1.5)}}
+.up>*{animation:up .45s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--n,0)*50ms)}@keyframes up{from{opacity:0;transform:translateY(22px)}}
+#intro{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:20px;background:#0f2c42;animation:out .4s 1.5s forwards}#intro img{width:150px;animation:logo .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes logo{from{transform:scale(.2) rotate(-40deg);opacity:0}}@keyframes out{to{opacity:0;visibility:hidden}}
+.eq{display:flex;align-items:center;gap:4px;height:44px}.eq i{width:6px;height:100%;border-radius:9px;background:var(--cop);animation:eq .8s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.17s)}@keyframes eq{from{transform:scaleY(.2)}}
+.btn .eq{height:16px;gap:2px}.btn .eq i{width:3px;background:#1d120b}
+@media(min-width:900px){.app{grid-template:auto minmax(0,1fr)/112px minmax(0,1fr)}.bar{grid-column:2}.tabs{grid-area:1/1/3/2;grid-template-columns:1fr;grid-auto-rows:74px;align-content:center;border:0;border-right:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="intro" aria-hidden="true"><img src="logo.png" alt=""><div class="eq"><i style="--n:0"></i><i style="--n:3"></i><i style="--n:1"></i><i style="--n:4"></i><i style="--n:2"></i><i style="--n:5"></i><i style="--n:1"></i></div></div><div class="app">
+<header class="bar"><img src="logo.png" alt=""><b id="ttl">The Niche</b></header>
+<main id="main">
+
+<style>
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(160deg,#2f76a5,#16405e 60%,#0f2c42);min-height:min(56vh,410px);display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}.hero>div{position:relative;max-width:340px}
+.hero p{margin:6px 0 16px}
+.rings circle{transform-origin:292px 98px;animation:ring 4.5s linear infinite}.rings circle:nth-child(2){animation-delay:-1.5s}.rings circle:nth-child(3){animation-delay:-3s}@keyframes ring{from{transform:scale(.8);opacity:.45}to{transform:scale(3.4);opacity:0}}
+.mic{transform-origin:240px 260px;animation:mic 6s ease-in-out infinite}@keyframes mic{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3deg) translateY(-5px)}}
+.go{margin-top:20px;background:var(--up);border-radius:24px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}.go>div{flex:1 1 170px}.go p{color:var(--dim);font-size:15px}
+.trk{height:10px;border-radius:9px;background:#24435a;margin-top:10px;overflow:hidden}.trk i{display:block;height:100%;border-radius:9px;background:var(--cop);transition:width .9s cubic-bezier(.2,.8,.3,1)}
+.spin{animation:spin .6s}@keyframes spin{to{transform:rotate(360deg)}}
+.fc{perspective:1100px;height:236px;scroll-snap-align:center}.fc .in{position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.2,.5,1)}.fc.on .in{transform:rotateY(180deg)}
+.fr,.bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:22px;background:var(--c);display:flex;flex-direction:column;text-align:left;overflow:hidden}
+.fr{width:100%;justify-content:space-between}.fr:active{transform:none}.fr b{font:600 24px/1.18 Fredoka,sans-serif;max-width:15em}.fr span{font-weight:600}.fr em{position:absolute;right:-6px;bottom:-62px;font:600 210px/1 Fredoka,sans-serif;opacity:.17}
+.bk{transform:rotateY(180deg);background:var(--cream);color:#12293b;justify-content:space-between}.bk strong{font:600 34px/1 Fredoka,sans-serif;color:#9a4a20}.bk p{margin:6px 0 0;font-size:16px;line-height:1.4}.bk div:last-child{display:flex;gap:8px}.bk .btn{min-height:44px;padding:8px 18px;background:#16405e;color:#fff}.bk .btn.q{background:none;color:#12293b}
+.hd{display:flex;justify-content:space-between;align-items:center;margin:26px 0 10px}.hd a{color:var(--cop);font-weight:600;min-height:44px;display:flex;align-items:center}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:4px 18px 10px;scroll-padding:18px}
+.til{flex:0 0 200px;scroll-snap-align:start}.til h3{margin-top:9px}
+.art{position:relative;border-radius:18px;background:var(--c);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.art i{width:5px;border-radius:9px;background:#f0ebe2;opacity:.85}
+.inv{margin-top:20px;border-radius:24px;background:var(--cream);color:#12293b;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}.inv p{max-width:44ch}.inv .btn{background:#16405e;color:#fff}
+.srow .til{flex-basis:128px}.srow .art{aspect-ratio:3/4}.srow h3{font-size:15px}
+.til h3,.it h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}.it h3{font-size:16px}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.art.s img{object-position:50% 30%}
+.abt{margin-top:26px;color:var(--dim)}.abt h2{color:var(--cream);margin-bottom:6px}.abt p{max-width:62ch}.lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+</style>
+<section class="scr" id="s-home">
+<div class="hero"><svg viewBox="0 0 400 400" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#0c2536"/><stop offset=".45" stop-color="#2d6d99"/><stop offset="1" stop-color="#0d2a3e"/></linearGradient><radialGradient id="r" cx=".38" cy=".3"><stop stop-color="#5b9cc6"/><stop offset="1" stop-color="#143a55"/></radialGradient><pattern id="m" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H9M0 0V9" stroke="#0a2233" stroke-width="2.4"/></pattern></defs>
+<g class="rings" fill="none" stroke="#f0ebe2" stroke-width="2"><circle cx="292" cy="98" r="70"/><circle cx="292" cy="98" r="70"/><circle cx="292" cy="98" r="70"/></g><g class="mic">
+<g transform="rotate(48 292 98)"><path d="M256 140H328L313 390H271Z" fill="url(#g)"/><rect x="250" y="128" width="84" height="17" rx="6" fill="#e59a6b"/><rect x="250" y="128" width="84" height="5" rx="2.5" fill="#f7c7a5"/><circle cx="292" cy="80" r="60" fill="url(#r)"/><circle cx="292" cy="80" r="60" fill="url(#m)" opacity=".6"/><rect x="231" y="76" width="122" height="9" rx="4" fill="#e59a6b"/><rect x="284" y="180" width="16" height="34" rx="8" fill="#0a2233"/></g></g></svg>
+<div><h1>Where Innovation Meets Conversation</h1><p><span id="hi">Welcome.</span> A weekend talk show with Jidia Gasana</p><a class="btn" id="play" href="#watch"><span class="eq" aria-hidden="true"><i style="--n:0"></i><i style="--n:3"></i><i style="--n:1"></i></span>Play latest video</a></div></div>
+<div class="go"><div><h2>Can't choose?</h2><p id="pt"></p><div class="trk"><i id="pb" style="width:0"></i></div></div><button class="btn" id="sur"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Surprise me</button></div>
+<div class="hd"><h2>Did you know?</h2><a href="#discover">More facts</a></div><div id="day"></div>
+<div class="hd"><h2>Videos</h2><a href="#videos">See all</a></div><div class="row" id="row"></div>
+<div class="hd"><h2>Shorts</h2></div><div class="row srow" id="srow"></div>
+<div class="inv"><div><h2>Have a story to share?</h2><p>Tell us your idea and ask to be on the show.</p></div><a class="btn" href="#join">Be on the show</a></div>
+<div class="abt"><h2>About The Niche</h2><p>Hosted by Jidia Gasana at the UniPod. Innovators, entrepreneurs and tech enthusiasts talk honestly about the ideas shaping tomorrow.</p><div class="lk"><a class="btn q" href="https://www.youtube.com/@TheNiche2025" target="_blank" rel="noopener">YouTube</a><a class="btn q" href="https://www.instagram.com/theniche_talkshow" target="_blank" rel="noopener">Instagram</a></div></div>
+</section>
+
+<style>
+.seg{display:flex;gap:8px;margin:12px -18px 14px;padding:3px 18px;overflow-x:auto;scrollbar-width:none}.seg button{flex:none}.seg button{min-height:44px;padding:8px 18px;border-radius:99px;background:var(--up);font-weight:600;color:var(--dim)}.seg [aria-pressed=true]{background:var(--cream);color:#12293b}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.it{display:flex;align-items:center;background:var(--up);border-radius:20px;padding:10px}.it>a{flex:1;display:flex;align-items:center;gap:14px}.it .art{flex:0 0 104px}.it small{font-size:14px;color:var(--dim)}
+.sv{width:48px;height:48px;display:grid;place-items:center;color:var(--dim)}.sv[aria-pressed=true]{color:var(--cop)}.sv[aria-pressed=true] svg{fill:currentColor}
+.emp{text-align:center;padding:14vh 20px;color:var(--dim)}.emp svg{width:54px;height:54px;margin:0 auto 14px;color:var(--cop)}.emp h2{color:var(--cream)}.emp .btn{margin-top:18px}
+</style>
+<section class="scr" id="s-videos" hidden><input id="q" type="search" placeholder="Search videos" aria-label="Search videos"><div class="seg" id="seg"><button data-f="all" aria-pressed="true">All</button><button data-f="new" aria-pressed="false">Not opened yet</button><button data-f="short" aria-pressed="false">Shorts</button><button data-f="ai" aria-pressed="false">AI</button><button data-f="biz" aria-pressed="false">Business</button><button data-f="inv" aria-pressed="false">Inventions</button><button data-f="pay" aria-pressed="false">Cashless</button><button data-f="job" aria-pressed="false">Careers</button><button data-f="kid" aria-pressed="false">Young innovators</button></div><div class="lst" id="all"></div></section>
+<section class="scr" id="s-saved" hidden><div class="lst" id="sav"></div><div class="emp" id="emp"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg><h2>No saved videos yet</h2><p>Tap the bookmark beside a video to keep it here.</p><a class="btn" href="#videos">Browse videos</a></div></section>
+
+<style>
+#s-watch{padding-top:0}.ply{position:relative;aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;margin-bottom:16px}.ply.sh{aspect-ratio:9/16;height:min(66vh,620px);max-width:100%;margin-inline:auto}.ply iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ply .art{width:100%;height:100%;border-radius:0}
+.off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:16px;background:rgba(11,27,40,.74)}
+.wt{display:flex;gap:10px;align-items:start;justify-content:space-between}.wt h2{line-height:1.25}#s-watch .nx{margin:22px 0 10px}
+</style>
+<section class="scr" id="s-watch" hidden><div class="ply" id="ply"></div><div class="wt"><h2 id="wt"></h2><button class="sv" id="ws" aria-label="Save this video"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></div><a class="btn q" id="shr" target="_blank" rel="noopener" style="margin-top:14px">Share on WhatsApp</a><h2 class="nx">Up next</h2><div class="lst" id="nxt"></div></section>
+
+<style>
+form{display:grid;gap:16px;max-width:560px}label{display:grid;gap:6px;font-weight:600}input,textarea{width:100%;font:16px/1.5 Figtree,sans-serif;color:var(--cream);background:var(--up);border:1.5px solid #5f8299;border-radius:16px;padding:12px 15px}
+#join-p{color:var(--dim);margin:4px 0 18px;max-width:52ch}#note{color:var(--dim);font-size:15px}.call{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}#s-join h2{margin-top:28px}
+</style>
+<style>
+.dk{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,400px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:6px 18px 14px;scrollbar-width:none}
+#dk .fc{height:clamp(350px,56vh,460px)}#dk .fr b{font-size:32px}#dk .fr em{font-size:360px;bottom:-90px}#dk .bk strong{font-size:64px}#dk .bk p{font-size:20px;margin-top:14px}#s-discover h2{margin-bottom:8px}
+.nv{display:flex;align-items:center;justify-content:space-between;color:var(--dim)}.nv div{display:flex;gap:10px}.nv button{width:48px;height:48px;border-radius:50%;background:var(--up);display:grid;place-items:center;color:var(--cream)}
+</style>
+<section class="scr" id="s-discover" hidden><h2>Tap a card to reveal it</h2><div class="dk" id="dk" tabindex="0" aria-label="Facts"></div><div class="nv"><span id="fn"></span><div><button id="pv" aria-label="Previous fact"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nxf" aria-label="Next fact"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></section>
+
+<section class="scr" id="s-join" hidden><p id="join-p">Tell us who you are and what you want to talk about. We'll get your message on WhatsApp.</p>
+<form id="jf"><label for="fName">Your name<input id="fName" autocomplete="name" maxlength="80" required></label><label for="fPhone">Phone number<input id="fPhone" type="tel" autocomplete="tel" maxlength="30" required></label><label for="fTopic">Your topic<input id="fTopic" maxlength="120" required></label><a class="btn" id="wa" href="https://wa.me/250731000151" target="_blank" rel="noopener">Continue in WhatsApp</a><p id="note" role="status">WhatsApp opens with everything you wrote. Press send there to finish. The app does not store your details.</p></form>
+<h2>Prefer to call?</h2><div class="call"><a class="btn q" href="tel:0788312193">0788 312 193</a><a class="btn q" href="tel:0731000151">0731 000 151</a></div></section>
+</main>
+<nav class="tabs" aria-label="Main">
+<a href="#home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
+<a href="#videos"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>Videos</a>
+<a href="#discover"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 15a7 7 0 118 0v1H8z"/></svg>Discover</a>
+<a href="#saved"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>Saved</a>
+<a href="#join"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg>Join</a></nav></div>
+<script>{
+/* The live list is videos.json, which updates itself on GitHub. This copy is only used if that file cannot load. */
+const shape=l=>l.filter(v=>/^[\w-]{11}$/.test(v.id)).map((v,i)=>({id:v.id,t:String(v.title||"The Niche video"),g:String(v.topics||""),i}));
+let VIDEOS=shape([
+  {"id": "-urX2QcluK0", "title": "What Quantum Computing Means for Your Business: Prof. Thomas Konrad", "topics": "biz"},
+  {"id": "8Z5oJoFCjsI", "title": "Smart Meters by Exodus, a Student Founded Company to Enhance Utility Sharing among Communities", "topics": "inv"},
+  {"id": "VKfIweAFeeU", "title": "Growthwave Uses Grant to Boost Tech Skills & AI in High Schools", "topics": "ai kid"},
+  {"id": "5wHZg_3nvyU", "title": "Student in Textile designs a smart diaper to detect waste and send SMS alerts", "topics": "inv"},
+  {"id": "6erVUxiuQpU", "title": "Ejolabs' Kinyarwanda AI, Ejochat will drive adoption in Rural Areas", "topics": "ai"},
+  {"id": "M9QruSg2bxQ", "title": "Founder of School on Air highlights the Role of Edutech in addressing Industry Needs", "topics": "job"},
+  {"id": "AElniklfS3w", "title": "The Niche Shades Light on its Weekend Kids Tech Bootcamp with MODIGI Tech Online Academy", "topics": "kid"},
+  {"id": "d7-8LLx5FXM", "title": "Jackal Tech, a Rwandan startup trains 400 interns globally using technology", "topics": "job biz"},
+  {"id": "jbVARWc3WQs", "title": "Automated livestock brooding system saving farmers production losses and fuel by 30%: Afrinnox", "topics": "inv"},
+  {"id": "LPgSsyusYGs", "title": "Insights on the Future of Work & Technology Evolution; Emmanuel The Career Coach", "topics": "job"},
+  {"id": "WrNWznvhIzI", "title": "Digital Twins & Immersive Virtual Reality Innovation for Museums Experiences", "topics": "inv"},
+  {"id": "EpWwDq8sFgA", "title": "Self Vending IoT Embedded Kiosk for Reproductive Health", "topics": "inv"},
+  {"id": "cyp0DBkN9JQ", "title": "IoT Embedded Self Vending Kiosk for Reproductive Health", "topics": "inv"},
+  {"id": "NHg-zOXoN_U", "title": "12 Yr old Daniel Developed a Chatbot to Deal with Bullying", "topics": "ai kid"},
+  {"id": "eC8inc27rRs", "title": "AI Demystified by Victor Muvunyi who Revisited The Niche", "topics": "ai"},
+  {"id": "BCBC7Zm0XSw", "title": "How Virtual Tours Are Impacting Business Marketing: Innorios CTO", "topics": "biz"},
+  {"id": "TOCmN0bwe9Q", "title": "Yali Labs is developing a Kinyarwanda AI model", "topics": "ai"},
+  {"id": "ZTGfcWAKiSc", "title": "Richard Muhirwa explains his UAV project as a Rwandan Innovator", "topics": "inv"},
+  {"id": "6oh3VpbHUs4", "title": "12 Year Old Makes Games From Scratch", "topics": "kid"},
+  {"id": "tK9d5fm2gLo", "title": "Noneho RUTEC Yazanye Ikiraro K'inkoko Kigezehwo K'icyuma", "topics": "inv"},
+  {"id": "BtVXqH2cRC8", "title": "Opportunities for Women in ICT: Kevine, Founder of Natcom, a 13 Year Old Rwandan Training Center", "topics": "job biz"},
+  {"id": "zJS5OGdNETs", "title": "\"The Cashless Journey\" with Patrick Who Founded a regional Fintech, Mobicash in 2007", "topics": "pay"},
+  {"id": "OYR9lJsuPGQ", "title": "Rwanda's Big Strides in the Cashless Agenda", "topics": "pay"},
+  {"id": "_CoZi6-kmvU", "title": "Will AI Take Our Jobs? What are The Opportunities? Emerging Technologies Expert, Victor Muvunyi", "topics": "ai job"},
+  {"id": "XUYIxPbpXag", "title": "Gana RUTEC baguhe Inzu Z'inkoko Zigezweho Zirinda Inkoko Kwandura Indwara N'ibihombo", "topics": "inv"},
+  {"id": "zu_IxJI0WX4", "title": "Urubuga infomaster.rw Ruranga Umusaruro W'ubuhinzi Ubworozi N'ibindi, Rukeneye Abakozi 2,148", "topics": "biz job"},
+  {"id": "BhZJT5Jkq88", "title": "Building a Sustainable & Resilient Business using the 4Ps", "topics": "biz"},
+  {"id": "_BabSlDyY5w", "title": "All in one Wooden Poultry Cage Home Grown Solution: Interview with RUTEC", "topics": "inv"},
+  {"id": "7uA7H3iv8D0", "title": "Entrepreneurship Explained by an 11 yr old", "topics": "biz kid"},
+  {"id": "8ulLJ3RYlAA", "title": "Smart meters by Exodus in water conservation and optimising shared resources", "topics": "short inv"},
+  {"id": "TFlIDfdAjkg", "title": "Rwandan 13 Yr Old uses AI to raise Awareness on Cyber Crimes", "topics": "short ai kid"},
+  {"id": "FdJCtdJ3tDk", "title": "13 yr old Daniel uses AI to raise Awareness on Hacking", "topics": "short ai kid"},
+  {"id": "8CNCUVhSqAg", "title": "Investing should be automatic; founder of Investa", "topics": "short biz"},
+  {"id": "Dh7KOM15BjY", "title": "Emmanuel the Career Coach shares Insights on Positioning Yourself for The Future Workplace", "topics": "short job"},
+  {"id": "fR0uHX-Qy2E", "title": "AI Demystified: Innovation and Emerging Technologies", "topics": "short ai"},
+  {"id": "qJ9HIB2Dn1g", "title": "Introducing the talk show \"The Niche\": Exemplary Business Strategies", "topics": "short biz"}
+]);const isS=v=>v.g.split(" ").includes("short");
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k))||[])}catch{return new Set}},keep=(k,s)=>{try{localStorage.setItem(k,JSON.stringify([...s]))}catch{}};
+const saved=load("niche-saved"),seen=load("niche-seen");let filt="all",cur=VIDEOS[0].id,tap=false;
+/* YouTube players only load on your own web address, not inside Claude. */
+const CAN=/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);window.CAN_YT=CAN;
+const url=v=>"https://www.youtube.com/watch?v="+v.id,col=["#2a6a96","#a65f38","#3d5568","#1d7f86"];
+const art=v=>`<div class="art${isS(v)?" s":""}" style="--c:${col[v.i%4]}" aria-hidden="true">${[...v.id].map(c=>`<i style="height:${16+c.charCodeAt(0)*7%52}%"></i>`).join("")}<img src="pics/v-${v.id}.jpg" alt="" loading="lazy" onerror="if(CAN_YT&&!this.dataset.t){this.dataset.t=1;this.src='https://i.ytimg.com/vi/${v.id}/mqdefault.jpg'}else this.remove()"></div>`;
+const item=v=>`<div class="it"><a data-v="${v.id}" href="#watch">${art(v)}<div><h3>${esc(v.t)}</h3><small>${seen.has(v.id)?"Opened":isS(v)?"Watch short":"Watch"}</small></div></a><button class="sv" data-s="${v.id}" aria-pressed="${saved.has(v.id)}" aria-label="Save ${esc(v.t)}"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></div>`;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const FACTS=[["1973","Who did the inventor call on the first handheld mobile phone call?","A rival. Martin Cooper of Motorola rang a competitor at Bell Labs from a New York street to say he had won the race."],
+["1992","What did the first text message say?","Merry Christmas. It was sent on 3 December from a computer, because phones could not yet type texts."],
+["2016","What did Rwanda start delivering by drone?","Blood. Rwanda launched a national drone service that flies blood to hospitals that are hard to reach by road."],
+["1943","Which film star helped invent secret radio signals?","Hedy Lamarr. She patented frequency hopping during the war, an idea later used in Bluetooth.",1942],
+["1957","What was bubble wrap first meant to be?","Wallpaper. Its makers sealed two shower curtains together with air inside. It failed on walls and won in boxes."],
+["2005","What is the first YouTube video about?","Elephants. A co-founder filmed 19 seconds at a zoo and called it Me at the zoo."],
+["1947","What was the famous first computer bug?","A real moth. Engineers at Harvard found it stuck in their machine and taped it into the logbook."],
+["1920","Where does the word robot come from?","A play. Czech writer Karel Capek used it for artificial workers. It comes from a word for forced labour."],
+["1843","Who is often called the first computer programmer?","Ada Lovelace. She published steps for a machine to follow about a century before modern computers."],
+["2007","Which country made paying by phone an everyday habit?","Kenya. M-Pesa launched there and let people send money with a simple phone, without a bank account."],
+["1991","Why was the first webcam invented?","For coffee. Cambridge researchers pointed a camera at the pot so nobody walked to it when it was empty."],
+["1968","Which office favourite began with a glue that was too weak?","Sticky notes. A scientist wanted strong glue, made a weak one, and a colleague later used it for bookmarks."]].map(f=>[f[3]||f[0],f[1],f[2]]);
+const flip=(f,i)=>`<div class="fc" style="--c:${col[i%4]}"><div class="in"><button class="fr" data-flip><b>${f[1]}</b><span>Tap to reveal</span><em aria-hidden="true">?</em></button><div class="bk" inert><div><strong>${f[0]}</strong><p>${f[2]}</p></div><div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Did you know? "+f[1]+" "+f[2]+" From The Niche app.")}">Share</a><button class="btn q" data-flip>Turn back</button></div></div></div></div>`;
+$("#dk").innerHTML=FACTS.map(flip).join("");
+const now=new Date(),today=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5)%FACTS.length;$("#day").innerHTML=flip(FACTS[today],today);
+$("#hi").textContent=now.getHours()<12?"Good morning.":now.getHours()<18?"Good afternoon.":"Good evening.";
+let fi=0;const fcs=[...$$("#dk .fc")],cnt=()=>$("#fn").textContent=`Fact ${fi+1} of ${FACTS.length}`,mv=d=>{fi=(fi+d+fcs.length)%fcs.length;fcs[fi].scrollIntoView({behavior:calm?"auto":"smooth",inline:"center",block:"nearest"});cnt()};cnt();
+$("#pv").onclick=()=>mv(-1);$("#nxf").onclick=()=>mv(1);$("#dk").onscroll=()=>{const d=$("#dk"),m=d.scrollLeft+d.clientWidth/2;let b=0,z=1e9;fcs.forEach((c,i)=>{const q=Math.abs(c.offsetLeft-d.offsetLeft+c.clientWidth/2-m);if(q<z){z=q;b=i}});fi=b;cnt()};
+$("#dk").onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();mv(d)}};
+$("#sur").onclick=()=>{const l=VIDEOS.filter(v=>!seen.has(v.id)),a=l.length?l:VIDEOS;$("#sur svg").classList.add("spin");setTimeout(()=>{$("#sur svg").classList.remove("spin");cur=a[Math.floor(Math.random()*a.length)].id;tap=true;location.hash="watch"},calm?0:550)};
+const intro=$("#intro");let shown=false;try{shown=sessionStorage.getItem("niche-in");sessionStorage.setItem("niche-in",1)}catch{}if(shown||calm)intro.remove();else setTimeout(()=>intro.remove(),2000);intro.onclick=()=>intro.remove();
+const enter=()=>$$(".lst,.row").forEach(l=>{l.classList.remove("up");void l.offsetWidth;[...l.children].slice(0,8).forEach((c,i)=>c.style.setProperty("--n",i));l.classList.add("up")});
+const draw=()=>{const w=$("#q").value.trim().toLowerCase(),l=VIDEOS.filter(v=>(filt=="all"||(filt=="new"?!seen.has(v.id):v.g.split(" ").includes(filt)))&&v.t.toLowerCase().includes(w));$("#all").innerHTML=l.map(item).join("")||`<p>${w||filt!="new"?"No video matches that.":"You have opened every video."}</p>`;
+const s=VIDEOS.filter(v=>saved.has(v.id));$("#sav").innerHTML=s.map(item).join("");$("#emp").hidden=s.length>0;
+const n=VIDEOS.findIndex(v=>v.id==cur);$("#nxt").innerHTML=[...VIDEOS.slice(n+1),...VIDEOS.slice(0,n)].slice(0,5).map(item).join("");$("#ws").setAttribute("aria-pressed",saved.has(cur));$$(".lst,.row").forEach(l=>l.classList.remove("up"));
+$("#pt").textContent=seen.size?`You have opened ${VIDEOS.filter(v=>seen.has(v.id)).length} of ${VIDEOS.length} videos.`:"Let us pick your first video.";$("#pb").style.width=VIDEOS.filter(v=>seen.has(v.id)).length/VIDEOS.length*100+"%"};
+const watch=()=>{const v=VIDEOS.find(v=>v.id==cur);$("#wt").textContent=v.t;$("#ply").classList.toggle("sh",isS(v));$("#shr").href="https://wa.me/?text="+encodeURIComponent(`Watch this on The Niche: ${v.t}\n${url(v)}`);
+$("#ply").innerHTML=CAN?`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&playsinline=1${tap?"&autoplay=1":""}" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+:`${art(v)}<div class="off"><p>Videos play here once the app is on its own web address.</p><a class="btn" href="${url(v)}" target="_blank" rel="noopener">Watch on YouTube for now</a></div>`;seen.add(v.id);keep("niche-seen",seen);draw()};
+$("#q").oninput=()=>draw();
+$("#ws").onclick=()=>{saved.has(cur)?saved.delete(cur):saved.add(cur);keep("niche-saved",saved);draw()};
+const build=()=>{const full=VIDEOS.filter(v=>!isS(v)),til=v=>`<a class="til" data-v="${v.id}" href="#watch">${art(v)}<h3>${esc(v.t)}</h3></a>`;$("#row").innerHTML=full.slice(1,9).map(til).join("");$("#srow").innerHTML=VIDEOS.filter(isS).slice(0,10).map(til).join("");$("#play").dataset.v=(full[0]||VIDEOS[0]).id};build();
+fetch("videos.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{const hide=d?.hide||[],l=shape(d?.videos||[]).filter(v=>!hide.includes(v.id));if(l.length&&JSON.stringify(l)!=JSON.stringify(VIDEOS)){VIDEOS=l;build();draw()}}).catch(()=>{});
+$("#main").addEventListener("click",e=>{const b=e.target.closest("[data-s]"),a=e.target.closest("[data-v]");
+if(b){const id=b.dataset.s,box=b.closest(".lst").id;saved.has(id)?saved.delete(id):saved.add(id);keep("niche-saved",saved);draw();const nb=$(`#${box} [data-s="${id}"]`);nb?.focus();nb?.firstElementChild.classList.add("pop")}
+const fl=e.target.closest("[data-flip]");if(fl){const c=fl.closest(".fc"),on=c.classList.toggle("on");c.querySelector(".bk").inert=!on;c.querySelector(".fr").inert=on;c.querySelector(on?".bk .btn":".fr").focus({preventScroll:true})}
+if(a){e.preventDefault();cur=a.dataset.v;tap=true;location.hash=="#watch"?go():location.hash="watch"}});
+$("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;$$("#seg button").forEach(x=>x.setAttribute("aria-pressed",x==b));draw();enter()};
+const T={home:"The Niche",videos:"Videos",discover:"Discover",saved:"Saved",join:"Be on the show",watch:"Now playing"};
+const go=()=>{const h=T[location.hash.slice(1)]?location.hash.slice(1):"home";for(const k in T)$("#s-"+k).hidden=k!=h;$("#ttl").textContent=T[h];$$(".tabs a").forEach(a=>a.hash=="#"+(h=="watch"?"videos":h)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));$("#main").scrollTop=0;h=="watch"?watch():$("#ply").innerHTML="";enter()};
+addEventListener("hashchange",go);
+const F=["fName","fPhone","fTopic"],val=i=>$("#"+i).value.trim();
+const msg=()=>`Hello, I would like to be on The Niche.\n\n*Name:* ${val("fName")}\n*Phone number:* ${val("fPhone")}\n*Topic:* ${val("fTopic")}`;
+const upd=()=>$("#wa").href="https://wa.me/250731000151?text="+encodeURIComponent(msg());
+$("#jf").oninput=upd;$("#jf").onsubmit=e=>e.preventDefault();$("#jf").onchange=upd;$("#wa").onclick=e=>{upd();if(!$("#jf").reportValidity())e.preventDefault()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>Object.fromEntries(F.map(i=>[i,$("#"+i).value])));hot?.ready?.(d=>{F.forEach(i=>{if(d?.[i])$("#"+i).value=d[i]});upd()});
+draw();upd();go();
+}</script></body></html>
